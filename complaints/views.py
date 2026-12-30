@@ -25,7 +25,7 @@ def submit_complaint(request):
             if complaint.email:
                 send_mail(
                     'CivicConnect – Complaint Received',
-                    f'Dear{complaint.name},\n\nThank you for submitting your complaint to CivicConnect. '
+                    f'Dear {complaint.name},\n\nThank you for submitting your complaint to CivicConnect. '
                     'It has been received and assigned to the appropriate agency. '
                     'We will notify you of any updates.\n\nBest regards,\nCivicConnect Team', 
                     settings.DEFAULT_FROM_EMAIL, 
@@ -39,7 +39,8 @@ def submit_complaint(request):
         else:
             print(form.errors) 
     else:
-        form = ComplaintForm()
+        # The home page links here with ?category=water and so on
+        form = ComplaintForm(initial={'category': request.GET.get('category')})
     
     return render(request, 'complaints/submit.html', {'form': form})
 

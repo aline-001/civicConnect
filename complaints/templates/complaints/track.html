@@ -1,39 +1,27 @@
 {% extends "base.html" %}
 {% load widget_tweaks %}
+{% block title %}Track a report | CivicConnect{% endblock %}
 {% block content %}
-<div class="max-w-md mx-auto mt-10 bg-white p-6 rounded shadow">
-  <h2 class="text-2xl font-bold mb-4 text-center text-gray-800">Track Your Complaint</h2>
-  
-  <form method="post" class="space-y-4">
+<div class="narrow">
+  <h1>Track a report</h1>
+  <form method="post">
     {% csrf_token %}
-    
-    <div>
-      <label for="id_email" class="block text-sm font-medium text-gray-700">Email</label>
-      {{ form.email|add_class:"mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 bg-white text-gray-900" }}
-    </div>
-
-    <div>
-      <label for="id_category" class="block text-sm font-medium text-gray-700">Category</label>
-      {{ form.category|add_class:"mt-1 block w-full rounded-md border border-gray-300 shadow-sm p-2 bg-white text-gray-900" }}
-    </div>
-
-    <button class="w-full bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Track</button>
+    <div class="field"><label for="id_email">The email you used</label>{{ form.email|add_class:"input" }}</div>
+    <div class="field"><label for="id_category">Category</label>{{ form.category|add_class:"input" }}</div>
+    <button class="button" type="submit">Find my report</button>
   </form>
-
   {% if complaint %}
-    <div class="mt-6 bg-green-100 p-4 rounded border border-green-300">
-      <p class="text-green-800 font-semibold"><strong>Status:</strong> {{ complaint.status }}</p>
-      <p class="text-sm text-gray-700 mt-1"><strong>Description:</strong> {{ complaint.description }}</p>
-    </div>
-  
+  <section class="result">
+    <h2>{{ complaint.get_category_display }}, {{ complaint.location }}</h2>
+    <ol class="progress">
+      <li class="done">Submitted</li>
+      <li {% if complaint.status != "submitted" %}class="done"{% endif %}>In progress</li>
+      <li {% if complaint.status == "resolved" %}class="done"{% endif %}>Resolved</li>
+    </ol>
+    <p>{{ complaint.description }}</p>
+  </section>
   {% elif form.is_bound %}
-    <p class="mt-4 text-red-600">No complaint found matching your email and category.</p>
-  {% endif %}
-
-  {% if messages %}
-    {% for message in messages %}
-      <div class="bg-green-100 text-green-800 p-3 rounded mb-4">{{ message }}</div>
-    {% endfor %}
+  <p class="error" role="alert">No report found with this email and category.</p>
   {% endif %}
 </div>
 {% endblock %}

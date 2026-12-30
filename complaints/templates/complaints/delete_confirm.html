@@ -1,24 +1,13 @@
 {% extends 'base.html' %}
-
+{% block title %}Delete a report | CivicConnect{% endblock %}
 {% block content %}
-<div class="max-w-xl mx-auto mt-10 bg-white shadow-md rounded p-6">
-  <h2 class="text-xl font-bold mb-4 text-red-600">Confirm Deletion</h2>
-  
-  <p class="mb-4">Are you sure you want to delete the following complaint?</p>
-  
-  <div class="mb-4 border p-4 rounded bg-gray-50">
-    <p><strong>Category:</strong> {{ complaint.category }}</p>
-    <p><strong>Email:</strong> {{ complaint.email }}</p>
-    <p><strong>Description:</strong> {{ complaint.description }}</p>
-    <p><strong>Status:</strong> {{ complaint.status }}</p>
-  </div>
-  
-  <form method="POST">
+<div class="narrow">
+  <h1>Delete this report?</h1>
+  <p><strong>{{ complaint.get_category_display }}, {{ complaint.location }}</strong><br>{{ complaint.description }}</p>
+  <p>This can’t be undone.</p>
+  <form method="post">
     {% csrf_token %}
-    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
-      Yes, Delete
-    </button>
-    <a href="{% url 'admin_dashboard' %}" class="ml-4 text-blue-600 hover:underline">Cancel</a>
+    <div class="actions"><button class="button button-danger" type="submit" style="margin:0">Delete report</button><a class="button button-plain" href="{% url 'admin_dashboard' %}">Keep it</a></div>
   </form>
 </div>
 {% endblock %}
